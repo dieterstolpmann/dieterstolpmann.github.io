@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Apps von Dieter Stolpmann</title>
+<style>
+  :root { --seite:#eef0f2; --karte:#ffffff; --tinte:#1d232a; --grau:#4f5a66; --rand:#d3d8de; --link:#0e5694; color-scheme:light; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --seite:#14171a; --karte:#1f2429; --tinte:#eef1f4; --grau:#a9b2bc; --rand:#343b43; --link:#8cc2f5; color-scheme:dark; }
+  }
+  :root[data-theme="dark"] { --seite:#14171a; --karte:#1f2429; --tinte:#eef1f4; --grau:#a9b2bc; --rand:#343b43; --link:#8cc2f5; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--seite); color:var(--tinte); font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:880px; margin:0 auto; padding:24px 16px 40px; }
+  h1 { font-size:26px; margin:0 0 4px; text-wrap:balance; }
+  .lead { margin:0 0 16px; color:var(--grau); max-width:65ch; }
+  a { color:var(--link); }
+  .schalter { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
+  .seg { display:inline-flex; background:var(--karte); border:1px solid var(--rand); border-radius:999px; padding:3px; }
+  .seg button { font:inherit; font-size:14px; color:var(--tinte); background:none; border:0; border-radius:999px; padding:6px 13px; cursor:pointer; }
+  .seg button[aria-pressed="true"] { background:var(--tinte); color:var(--karte); font-weight:600; }
+  .apps { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap:16px; align-items:start; }
+  .app { background:var(--karte); border:1px solid var(--rand); border-top:5px solid var(--farbe); border-radius:14px; padding:16px; }
+  .kopf { display:flex; gap:14px; align-items:center; }
+  .kopf img { width:64px; height:64px; border-radius:14px; flex:none; }
+  h2 { font-size:20px; margin:0; line-height:1.2; }
+  .art { display:block; font-size:13px; color:var(--grau); }
+  .text { margin:12px 0; }
+  .knoepfe { display:flex; flex-wrap:wrap; gap:8px; }
+  .btn { flex:1 1 130px; text-align:center; text-decoration:none; font-weight:600; border-radius:14px; padding:11px 14px; border:1px solid var(--farbe); background:var(--farbe); color:#fff; }
+  .btn.zweit { background:transparent; color:var(--tinte); border-color:var(--grau); }
+  .btn:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid #3b82f6; outline-offset:2px; }
+  details { margin-top:12px; border-top:1px solid var(--rand); padding-top:10px; }
+  summary { cursor:pointer; font-weight:600; }
+  details h3 { font-size:14px; margin:12px 0 4px; }
+  details ol { margin:0; padding-left:20px; }
+  .klein { font-size:13px; color:var(--grau); margin:10px 0 0; }
+  footer { margin-top:28px; text-align:center; font-size:13px; color:var(--grau); }
+  footer p { margin:0 0 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="titel">Apps von Dieter Stolpmann</h1>
+  <p class="lead" id="lead"></p>
+  <div class="schalter">
+    <div class="seg" id="sprache" role="group"></div>
+    <div class="seg" id="darstellung" role="group"></div>
+  </div>
+  <div class="apps" id="apps"></div>
+  <footer>
+    <p><a href="https://github.com/dieterstolpmann">GitHub</a></p>
+    <p>2026 by Dieter Stolpmann with Claude Code</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var BASIS = 'https://dieterstolpmann.github.io/';
+  var CODE = 'https://github.com/dieterstolpmann/';
+  var APK_SEITE = CODE + 'nimbus-app/releases/latest';
+
+  var T = {
+    de: {
+      titel: 'Apps von Dieter Stolpmann',
+      lead: 'Kleine, nützliche Apps ohne Werbung. Web-Apps öffnest du einfach im Browser und kannst sie wie eine App auf den Startbildschirm legen. Die Android-App lädst du als Datei herunter.',
+      standard: 'Standard', hell: 'Hell', dunkel: 'Dunkel', darstellung: 'Darstellung', sprache: 'Sprache',
+      web: 'Web-App · Handy und PC', android: 'Android-App (APK)',
+      oeffnen: 'Öffnen', laden: 'APK herunterladen', seite: 'Download-Seite', einrichten: 'Selbst einrichten', quelltext: 'Quelltext',
+      wieweb: 'So installierst du die Web-App', wieapk: 'So installierst du die Android-App',
+      iphone: 'iPhone und iPad (Safari)', droid: 'Android (Chrome)', pc: 'PC (Chrome oder Edge)',
+      s_iphone: ['Seite mit „Öffnen“ in Safari aufrufen.', 'Auf „Teilen“ tippen (Quadrat mit Pfeil).', '„Zum Home-Bildschirm“ wählen.'],
+      s_droid: ['Seite mit „Öffnen“ in Chrome aufrufen.', 'Oben rechts auf die drei Punkte tippen.', '„App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.'],
+      s_pc: ['Seite öffnen.', 'Rechts in der Adresszeile auf das Installieren-Symbol klicken.'],
+      s_apk: ['„APK herunterladen“ antippen.', 'Die geladene Datei antippen (Benachrichtigungen oder Ordner „Downloads“).', 'Fragt Android, ob diese Quelle installieren darf: „Einstellungen“, Schalter an, zurück.', 'Auf „Installieren“ tippen.'],
+      apkhinweis: 'Die Warnung „unbekannte App“ ist normal, weil Nimbus nicht aus dem Play Store kommt. Updates installierst du genauso, deine Daten bleiben erhalten. Nur für Android, nicht für iPhone (dort Cirrus nehmen).',
+      version: 'Aktuell: Version ',
+      cirrus: 'Wetter: Regen in den nächsten Stunden, 16-Tage-Vorhersage, Regenradar, Pollen und Luftqualität. Ohne Konto.',
+      nimbus: 'Cirrus als richtige Android-App, mit Widgets für den Startbildschirm.',
+      planner: 'Für den Haushalt: Einkaufslisten, gemeinsame Ausgaben, Müllkalender, To-do und Notvorrat. Entwicklungsversion.',
+      plannerhinweis: 'Zum Ausprobieren ohne Anmeldung „Nur lokal ausprobieren“ wählen. Für den gemeinsamen Gebrauch richtet jeder Haushalt einmal seine eigene kostenlose Datenbank ein.',
+      cast: 'Podcasts und Videocasts: Suche, Morgenroutine, automatisches Aufräumen, Wiedergabe auf Cast-Geräten. Entwicklungsversion.'
+    },
+    en: {
+      titel: 'Apps by Dieter Stolpmann',
+      lead: 'Small, useful apps without ads. Web apps simply open in your browser and can be added to your home screen like an app. The Android app is downloaded as a file.',
+      standard: 'Auto', hell: 'Light', dunkel: 'Dark', darstellung: 'Appearance', sprache: 'Language',
+      web: 'Web app · phone and computer', android: 'Android app (APK)',
+      oeffnen: 'Open', laden: 'Download APK', seite: 'Download page', einrichten: 'Set up your own', quelltext: 'Source code',
+      wieweb: 'How to install the web app', wieapk: 'How to install the Android app',
+      iphone: 'iPhone and iPad (Safari)', droid: 'Android (Chrome)', pc: 'Computer (Chrome or Edge)',
+      s_iphone: ['Tap “Open” to view the app in Safari.', 'Tap “Share” (square with an arrow).', 'Choose “Add to Home Screen”.'],
+      s_droid: ['Tap “Open” to view the app in Chrome.', 'Tap the three dots at the top right.', 'Choose “Install app” or “Add to Home screen”.'],
+      s_pc: ['Open the page.', 'Click the install icon at the right of the address bar.'],
+      s_apk: ['Tap “Download APK”.', 'Tap the downloaded file (notifications or “Downloads” folder).', 'If Android asks whether this source may install apps: “Settings”, switch on, go back.', 'Tap “Install”.'],
+      apkhinweis: 'The “unknown app” warning is normal because Nimbus does not come from the Play Store. Updates are installed the same way; your data is kept. Android only, not for iPhone (use Cirrus there).',
+      version: 'Latest: version ',
+      cirrus: 'Weather: rain in the next hours, 16-day forecast, rain radar, pollen and air quality. No account.',
+      nimbus: 'Cirrus as a real Android app, with home screen widgets.',
+      planner: 'For your household: shopping lists, shared expenses, waste calendar, to-dos and emergency stock. Development version.',
+      plannerhinweis: 'To try it without signing in, choose “Just try it locally”. For shared use, each household sets up its own free database once.',
+      cast: 'Podcasts and videocasts: search, morning routine, automatic clean-up, playback on Cast devices. Development version.'
+    }
+  };
+
+  // Neue App: hier einen Eintrag ergänzen und ihren Beschreibungstext oben in T (de und en) anlegen.
+  var APPS = [
+    { name: 'Cirrus', farbe: '#0e5694', symbol: 'wetter-app/icon-192.png', text: 'cirrus', pfad: 'wetter-app/', repo: 'wetter-app' },
+    { name: 'Nimbus', farbe: '#123d73', symbol: 'nimbus-app/icon.png', text: 'nimbus', pfad: 'nimbus-app/', repo: 'nimbus-app', apk: true },
+    { name: 'CAVEplanner', farbe: '#9d5a3d', symbol: 'caveplanner/icon-192.png', text: 'planner', pfad: 'caveplanner/', repo: 'caveplanner', einrichten: 'caveplanner/?einrichten=an', hinweis: 'plannerhinweis' },
+    { name: 'CAVEcast', farbe: '#6d2fb0', symbol: 'cavecast/img/icon-192.png', text: 'cast', pfad: 'cavecast/', repo: 'cavecast' }
+  ];
+
+  // Cirrus, CAVEplanner, CAVEcast und diese Seite teilen sich den Browser-Speicher, daher der Vorsatz.
+  function merke(k, w) { try { localStorage.setItem('uebersicht.' + k, w); } catch (e) {} }
+  function lies(k) { try { return localStorage.getItem('uebersicht.' + k); } catch (e) { return null; } }
+
+  var wunsch = /[?&]lang=(de|en)\b/.exec(location.search);
+  var sprache = wunsch ? wunsch[1] : lies('sprache') || (/^de/i.test(navigator.language) ? 'de' : 'en');
+  if (!T[sprache]) sprache = 'de';
+  var thema = lies('darstellung') || 'auto';
+  var apk = null; // neueste APK, sobald GitHub geantwortet hat
+
+  function el(tag, klasse, text) {
+    var e = document.createElement(tag);
+    if (klasse) e.className = klasse;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function link(text, href, klasse) { var a = el('a', klasse, text); a.href = href; return a; }
+  function schritte(ziel, titel, liste) {
+    if (titel) ziel.appendChild(el('h3', '', titel));
+    var ol = ziel.appendChild(el('ol'));
+    liste.forEach(function (s) { ol.appendChild(el('li', '', s)); });
+  }
+
+  function karte(app, t) {
+    var k = el('section', 'app');
+    k.style.setProperty('--farbe', app.farbe);
+
+    var kopf = k.appendChild(el('div', 'kopf'));
+    var bild = kopf.appendChild(el('img'));
+    bild.src = BASIS + app.symbol; bild.alt = '';
+    var name = kopf.appendChild(el('div'));
+    name.appendChild(el('h2', '', app.name));
+    name.appendChild(el('span', 'art', app.apk ? t.android : t.web));
+
+    k.appendChild(el('p', 'text', t[app.text]));
+
+    var kn = k.appendChild(el('div', 'knoepfe'));
+    if (app.apk) {
+      kn.appendChild(link(t.laden, apk ? apk.url : APK_SEITE, 'btn'));
+      kn.appendChild(link(t.seite, BASIS + app.pfad + '?lang=' + sprache, 'btn zweit'));
+    } else {
+      kn.appendChild(link(t.oeffnen, BASIS + app.pfad, 'btn'));
+      if (app.einrichten) kn.appendChild(link(t.einrichten, BASIS + app.einrichten, 'btn zweit'));
+    }
+    if (app.apk && apk) k.appendChild(el('p', 'klein', t.version + apk.version + ' · ' + apk.mb + ' MB'));
+    if (app.hinweis) k.appendChild(el('p', 'klein', t[app.hinweis]));
+
+    var d = k.appendChild(el('details'));
+    d.appendChild(el('summary', '', app.apk ? t.wieapk : t.wieweb));
+    if (app.apk) {
+      schritte(d, '', t.s_apk);
+      d.appendChild(el('p', 'klein', t.apkhinweis));
+    } else {
+      schritte(d, t.droid, t.s_droid);
+      schritte(d, t.iphone, t.s_iphone);
+      schritte(d, t.pc, t.s_pc);
+    }
+
+    if (!app.apk) {
+      var q = k.appendChild(el('p', 'klein'));
+      q.appendChild(link(t.quelltext, CODE + app.repo));
+    }
+    return k;
+  }
+
+  function wahl(id, titel, werte, aktiv, beiWahl) {
+    var box = document.getElementById(id);
+    box.textContent = '';
+    box.setAttribute('aria-label', titel);
+    werte.forEach(function (w) {
+      var b = box.appendChild(el('button', '', w[1]));
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(w[0] === aktiv));
+      b.addEventListener('click', function () { beiWahl(w[0]); zeichne(); });
+    });
+  }
+
+  function zeichne() {
+    var t = T[sprache];
+    var wurzel = document.documentElement;
+    wurzel.lang = sprache;
+    if (thema === 'auto') wurzel.removeAttribute('data-theme'); else wurzel.setAttribute('data-theme', thema);
+    document.title = t.titel;
+    document.getElementById('titel').textContent = t.titel;
+    document.getElementById('lead').textContent = t.lead;
+    wahl('sprache', t.sprache, [['de', 'Deutsch'], ['en', 'English']], sprache, function (w) { sprache = w; merke('sprache', w); });
+    wahl('darstellung', t.darstellung, [['auto', t.standard], ['light', t.hell], ['dark', t.dunkel]], thema, function (w) { thema = w; merke('darstellung', w); });
+
+    var ziel = document.getElementById('apps');
+    var offen = [].map.call(ziel.querySelectorAll('details'), function (d) { return d.open; });
+    ziel.textContent = '';
+    APPS.forEach(function (a) { ziel.appendChild(karte(a, t)); });
+    [].forEach.call(ziel.querySelectorAll('details'), function (d, i) { d.open = !!offen[i]; });
+  }
+
+  zeichne();
+
+  // Direkter Link auf die neueste APK. Klappt das nicht, führt der Knopf zur Release-Seite.
+  fetch('https://api.github.com/repos/dieterstolpmann/nimbus-app/releases/latest')
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (rel) {
+      var datei = (rel.assets || []).filter(function (x) { return /\.apk$/i.test(x.name); })[0];
+      if (!datei) return;
+      apk = { url: datei.browser_download_url, version: rel.tag_name.replace(/^v/i, ''), mb: (datei.size / 1048576).toFixed(1) };
+      zeichne();
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
