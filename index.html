@@ -60,14 +60,14 @@
 (function () {
   var BASIS = 'https://dieterstolpmann.github.io/';
   var CODE = 'https://github.com/dieterstolpmann/';
-  var APK_SEITE = CODE + 'nimbus-app/releases/latest';
+  function apkSeite(repo) { return CODE + repo + '/releases/latest'; }
 
   var T = {
     de: {
       titel: 'Apps von Dieter Stolpmann',
-      lead: 'Kleine, nützliche Apps ohne Werbung. Web-Apps öffnest du einfach im Browser und kannst sie wie eine App auf den Startbildschirm legen. Die Android-App lädst du als Datei herunter.',
+      lead: 'Kleine, nützliche Apps ohne Werbung. Web-Apps öffnest du einfach im Browser und kannst sie wie eine App auf den Startbildschirm legen. Android-Apps (APK) lädst du als Datei herunter.',
       standard: 'Standard', hell: 'Hell', dunkel: 'Dunkel', darstellung: 'Darstellung', sprache: 'Sprache',
-      web: 'Web-App · Handy und PC', android: 'Android-App (APK)',
+      web: 'Web-App · Handy und PC', android: 'Android-App (APK)', beides: 'Web-App und Android-App (APK)',
       oeffnen: 'Öffnen', laden: 'APK herunterladen', seite: 'Download-Seite', einrichten: 'Selbst einrichten', quelltext: 'Quelltext',
       wieweb: 'So installierst du die Web-App', wieapk: 'So installierst du die Android-App',
       iphone: 'iPhone und iPad (Safari)', droid: 'Android (Chrome)', pc: 'PC (Chrome oder Edge)',
@@ -76,7 +76,8 @@
       s_pc: ['Seite öffnen.', 'Rechts in der Adresszeile auf das Installieren-Symbol klicken.'],
       s_apk: ['„APK herunterladen“ antippen.', 'Die geladene Datei antippen (Benachrichtigungen oder Ordner „Downloads“).', 'Fragt Android, ob diese Quelle installieren darf: „Einstellungen“, Schalter an, zurück.', 'Auf „Installieren“ tippen.'],
       apkhinweis: 'Die Warnung „unbekannte App“ ist normal, weil Nimbus nicht aus dem Play Store kommt. Updates installierst du genauso, deine Daten bleiben erhalten. Nur für Android, nicht für iPhone (dort Cirrus nehmen).',
-      version: 'Aktuell: Version ',
+      plannerapk: 'Die Warnung „unbekannte App“ ist normal, weil CAVEplanner nicht aus dem Play Store kommt. Neue Versionen meldet die App selbst, deine Daten bleiben erhalten. Nur für Android, auf dem iPhone die Web-App nehmen.',
+      version: 'Aktuell: Version ', apkversion: 'Android-App: Version ',
       cirrus: 'Wetter: Regen in den nächsten Stunden, 16-Tage-Vorhersage, Regenradar, Pollen und Luftqualität. Ohne Konto.',
       nimbus: 'Cirrus als richtige Android-App, mit Widgets für den Startbildschirm.',
       planner: 'Für den Haushalt: Einkaufslisten, gemeinsame Ausgaben, Müllkalender, To-do und Notvorrat.',
@@ -87,9 +88,9 @@
     },
     en: {
       titel: 'Apps by Dieter Stolpmann',
-      lead: 'Small, useful apps without ads. Web apps simply open in your browser and can be added to your home screen like an app. The Android app is downloaded as a file.',
+      lead: 'Small, useful apps without ads. Web apps simply open in your browser and can be added to your home screen like an app. Android apps (APK) are downloaded as a file.',
       standard: 'Auto', hell: 'Light', dunkel: 'Dark', darstellung: 'Appearance', sprache: 'Language',
-      web: 'Web app · phone and computer', android: 'Android app (APK)',
+      web: 'Web app · phone and computer', android: 'Android app (APK)', beides: 'Web app and Android app (APK)',
       oeffnen: 'Open', laden: 'Download APK', seite: 'Download page', einrichten: 'Set up your own', quelltext: 'Source code',
       wieweb: 'How to install the web app', wieapk: 'How to install the Android app',
       iphone: 'iPhone and iPad (Safari)', droid: 'Android (Chrome)', pc: 'Computer (Chrome or Edge)',
@@ -98,7 +99,8 @@
       s_pc: ['Open the page.', 'Click the install icon at the right of the address bar.'],
       s_apk: ['Tap “Download APK”.', 'Tap the downloaded file (notifications or “Downloads” folder).', 'If Android asks whether this source may install apps: “Settings”, switch on, go back.', 'Tap “Install”.'],
       apkhinweis: 'The “unknown app” warning is normal because Nimbus does not come from the Play Store. Updates are installed the same way; your data is kept. Android only, not for iPhone (use Cirrus there).',
-      version: 'Latest: version ',
+      plannerapk: 'The “unknown app” warning is normal because CAVEplanner does not come from the Play Store. The app tells you about new versions; your data is kept. Android only, on iPhone use the web app.',
+      version: 'Latest: version ', apkversion: 'Android app: version ',
       cirrus: 'Weather: rain in the next hours, 16-day forecast, rain radar, pollen and air quality. No account.',
       nimbus: 'Cirrus as a real Android app, with home screen widgets.',
       planner: 'For your household: shopping lists, shared expenses, waste calendar, to-dos and emergency stock.',
@@ -113,7 +115,7 @@
   var APPS = [
     { name: 'Cirrus', farbe: '#0e5694', symbol: 'wetter-app/icon-192.png', text: 'cirrus', pfad: 'wetter-app/', repo: 'wetter-app' },
     { name: 'Nimbus', farbe: '#123d73', symbol: 'nimbus-app/icon.png', text: 'nimbus', pfad: 'nimbus-app/', repo: 'nimbus-app', apk: true },
-    { name: 'CAVEplanner', farbe: '#9d5a3d', symbol: 'caveplanner/icon-192.png', text: 'planner', pfad: 'caveplanner/', repo: 'caveplanner', einrichten: 'caveplanner/?einrichten=an', hinweis: 'plannerhinweis' },
+    { name: 'CAVEplanner', farbe: '#9d5a3d', symbol: 'caveplanner/icon-192.png', text: 'planner', pfad: 'caveplanner/', repo: 'caveplanner', einrichten: 'caveplanner/?einrichten=an', hinweis: 'plannerhinweis', zusatzApk: 'plannerapk' },
     { name: 'CAVEcast', farbe: '#6d2fb0', symbol: 'cavecast/img/icon-192.png', text: 'cast', pfad: 'cavecast/', repo: 'cavecast' },
     { name: 'CAVEpick', farbe: '#8a6200', symbol: 'cavepick/img/icon-192.png', text: 'pick', pfad: 'cavepick/', repo: 'cavepick' },
     { name: 'CAVEfit', farbe: '#5a693c', symbol: 'cavefit/img/icon-192.png', text: 'fit', pfad: 'cavefit/', repo: 'cavefit' }
@@ -127,7 +129,7 @@
   var sprache = wunsch ? wunsch[1] : lies('sprache') || (/^de/i.test(navigator.language) ? 'de' : 'en');
   if (!T[sprache]) sprache = 'de';
   var thema = lies('darstellung') || 'auto';
-  var apk = null; // neueste APK, sobald GitHub geantwortet hat
+  var apks = {}; // neueste APK je Repo, sobald GitHub geantwortet hat
 
   function el(tag, klasse, text) {
     var e = document.createElement(tag);
@@ -144,6 +146,7 @@
 
   function karte(app, t) {
     var k = el('section', 'app');
+    var apk = apks[app.repo];
     k.style.setProperty('--farbe', app.farbe);
 
     var kopf = k.appendChild(el('div', 'kopf'));
@@ -151,19 +154,20 @@
     bild.src = BASIS + app.symbol; bild.alt = '';
     var name = kopf.appendChild(el('div'));
     name.appendChild(el('h2', '', app.name));
-    name.appendChild(el('span', 'art', app.apk ? t.android : t.web));
+    name.appendChild(el('span', 'art', app.apk ? t.android : app.zusatzApk ? t.beides : t.web));
 
     k.appendChild(el('p', 'text', t[app.text]));
 
     var kn = k.appendChild(el('div', 'knoepfe'));
     if (app.apk) {
-      kn.appendChild(link(t.laden, apk ? apk.url : APK_SEITE, 'btn'));
+      kn.appendChild(link(t.laden, apk ? apk.url : apkSeite(app.repo), 'btn'));
       kn.appendChild(link(t.seite, BASIS + app.pfad + '?lang=' + sprache, 'btn zweit'));
     } else {
       kn.appendChild(link(t.oeffnen, BASIS + app.pfad, 'btn'));
+      if (app.zusatzApk) kn.appendChild(link(t.laden, apk ? apk.url : apkSeite(app.repo), 'btn zweit'));
       if (app.einrichten) kn.appendChild(link(t.einrichten, BASIS + app.einrichten, 'btn zweit'));
     }
-    if (app.apk && apk) k.appendChild(el('p', 'klein', t.version + apk.version + ' · ' + apk.mb + ' MB'));
+    if (apk) k.appendChild(el('p', 'klein', (app.apk ? t.version : t.apkversion) + apk.version + ' · ' + apk.mb + ' MB'));
     if (app.hinweis) k.appendChild(el('p', 'klein', t[app.hinweis]));
 
     var d = k.appendChild(el('details'));
@@ -175,6 +179,13 @@
       schritte(d, t.droid, t.s_droid);
       schritte(d, t.iphone, t.s_iphone);
       schritte(d, t.pc, t.s_pc);
+    }
+
+    if (app.zusatzApk) {
+      var da = k.appendChild(el('details'));
+      da.appendChild(el('summary', '', t.wieapk));
+      schritte(da, '', t.s_apk);
+      da.appendChild(el('p', 'klein', t[app.zusatzApk]));
     }
 
     if (!app.apk) {
@@ -217,15 +228,17 @@
   zeichne();
 
   // Direkter Link auf die neueste APK. Klappt das nicht, führt der Knopf zur Release-Seite.
-  fetch('https://api.github.com/repos/dieterstolpmann/nimbus-app/releases/latest')
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (rel) {
-      var datei = (rel.assets || []).filter(function (x) { return /\.apk$/i.test(x.name); })[0];
-      if (!datei) return;
-      apk = { url: datei.browser_download_url, version: rel.tag_name.replace(/^v/i, ''), mb: (datei.size / 1048576).toFixed(1) };
-      zeichne();
-    })
-    .catch(function () {});
+  APPS.filter(function (a) { return a.apk || a.zusatzApk; }).forEach(function (a) {
+    fetch('https://api.github.com/repos/dieterstolpmann/' + a.repo + '/releases/latest')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (rel) {
+        var datei = (rel.assets || []).filter(function (x) { return /\.apk$/i.test(x.name); })[0];
+        if (!datei) return;
+        apks[a.repo] = { url: datei.browser_download_url, version: rel.tag_name.replace(/^(v|android-)/i, ''), mb: (datei.size / 1048576).toFixed(1) };
+        zeichne();
+      })
+      .catch(function () {});
+  });
 })();
 </script>
 </body>
