@@ -77,12 +77,13 @@
       s_apk: ['„APK herunterladen“ antippen.', 'Die geladene Datei antippen (Benachrichtigungen oder Ordner „Downloads“).', 'Fragt Android, ob diese Quelle installieren darf: „Einstellungen“, Schalter an, zurück.', 'Auf „Installieren“ tippen.'],
       apkhinweis: 'Die Warnung „unbekannte App“ ist normal, weil Nimbus nicht aus dem Play Store kommt. Updates installierst du genauso, deine Daten bleiben erhalten. Nur für Android, nicht für iPhone (dort die Web-App Cirrus nehmen).',
       plannerapk: 'Die Warnung „unbekannte App“ ist normal, weil CAVEplanner nicht aus dem Play Store kommt. Neue Versionen meldet die App selbst, deine Daten bleiben erhalten. Nur für Android, auf dem iPhone die Web-App nehmen.',
+      fitapk: 'Die Warnung „unbekannte App“ ist normal, weil CAVEfit nicht aus dem Play Store kommt. Die App fängt leer an: Daten aus dem Browser vorher sichern und in der App laden. Übungen und Oberfläche aktualisieren sich von selbst. Nur für Android, auf dem iPhone die Web-App nehmen.',
       apkversion: 'Android-App: Version ',
       wetter: 'Wetter: Regen in den nächsten Stunden, 16-Tage-Vorhersage, Regenradar, Pollen und Luftqualität. Ohne Konto. Als Web-App heißt sie CAVEsky Cirrus, als Android-App mit Widgets für den Startbildschirm CAVEsky Nimbus.',
       planner: 'Für den Haushalt: Einkaufslisten, gemeinsame Ausgaben, Müllkalender, To-do und Notvorrat.',
       plannerhinweis: 'Zum Ausprobieren ohne Anmeldung „Nur lokal ausprobieren“ wählen. Für den gemeinsamen Gebrauch richtet jeder Haushalt einmal seine eigene kostenlose Datenbank ein.',
       cast: 'Podcasts und Videocasts: Suche, Morgenroutine, automatisches Aufräumen, Wiedergabe auf Cast-Geräten. Entwicklungsversion.',
-      fit: 'Kurze Fitness- und Dehneinheiten für zu Hause: eigener Wochenplan mit Zeituhr, Rücksicht auf Muskelkater und Schmerzen. Ohne Konto. Entwicklungsversion.',
+      fit: 'Kurze Fitness- und Dehneinheiten für zu Hause: eigener Wochenplan mit Zeituhr, Rücksicht auf Muskelkater und Schmerzen, Spaziergänge und Radtouren, Kalender mit deinen Fortschritten. Ohne Konto. Die Android-App erinnert an Trainingstage und zeichnet Wege auch bei gesperrtem Handy auf. Entwicklungsversion.',
       pick: 'Wer fängt an? Alle legen einen Finger auf den Bildschirm, das CAVEorakel lost Startspieler und Reihenfolge aus. Bis zu 10 Finger, mit Musik und eigenen Hintergründen. Entwicklungsversion.'
     },
     en: {
@@ -99,12 +100,13 @@
       s_apk: ['Tap “Download APK”.', 'Tap the downloaded file (notifications or “Downloads” folder).', 'If Android asks whether this source may install apps: “Settings”, switch on, go back.', 'Tap “Install”.'],
       apkhinweis: 'The “unknown app” warning is normal because Nimbus does not come from the Play Store. Updates are installed the same way; your data is kept. Android only, not for iPhone (use the Cirrus web app).',
       plannerapk: 'The “unknown app” warning is normal because CAVEplanner does not come from the Play Store. The app tells you about new versions; your data is kept. Android only, on iPhone use the web app.',
+      fitapk: 'The “unknown app” warning is normal because CAVEfit does not come from the Play Store. The app starts empty: save your browser data first and load it in the app. Exercises and screens update by themselves. Android only, on iPhone use the web app.',
       apkversion: 'Android app: version ',
       wetter: 'Weather: rain in the next hours, 16-day forecast, rain radar, pollen and air quality. No account. The web app is called CAVEsky Cirrus, the Android app with home screen widgets is called CAVEsky Nimbus.',
       planner: 'For your household: shopping lists, shared expenses, waste calendar, to-dos and emergency stock.',
       plannerhinweis: 'To try it without signing in, choose “Just try it locally”. For shared use, each household sets up its own free database once.',
       cast: 'Podcasts and videocasts: search, morning routine, automatic clean-up, playback on Cast devices. Development version.',
-      fit: 'Short fitness and stretching sessions at home: your own weekly plan with a timer, mindful of sore muscles and pain. No account. Development version, German only so far.',
+      fit: 'Short fitness and stretching sessions at home: your own weekly plan with a timer, mindful of sore muscles and pain, walks and bike rides, a calendar with your progress. No account. The Android app reminds you on training days and records routes with the screen locked. Development version, German only so far.',
       pick: 'Who goes first? Everyone puts a finger on the screen and the CAVEoracle draws the starting player and the order. Up to 10 fingers, with music and your own backgrounds. Development version.'
     }
   };
@@ -115,7 +117,7 @@
     { name: 'CAVEplanner', farbe: '#9d5a3d', symbol: 'caveplanner/icon-192.png', text: 'planner', pfad: 'caveplanner/', repo: 'caveplanner', einrichten: 'caveplanner/?einrichten=an', hinweis: 'plannerhinweis', zusatzApk: 'plannerapk' },
     { name: 'CAVEcast', farbe: '#6d2fb0', symbol: 'cavecast/img/icon-192.png', text: 'cast', pfad: 'cavecast/', repo: 'cavecast' },
     { name: 'CAVEpick', farbe: '#8a6200', symbol: 'cavepick/img/icon-192.png', text: 'pick', pfad: 'cavepick/', repo: 'cavepick' },
-    { name: 'CAVEfit', farbe: '#5a693c', symbol: 'cavefit/img/icon-192.png', text: 'fit', pfad: 'cavefit/', repo: 'cavefit' }
+    { name: 'CAVEfit', farbe: '#5a693c', symbol: 'cavefit/img/icon-192.png', text: 'fit', pfad: 'cavefit/', repo: 'cavefit', zusatzApk: 'fitapk' }
   ];
 
   // Cirrus, CAVEplanner, CAVEcast und diese Seite teilen sich den Browser-Speicher, daher der Vorsatz.
