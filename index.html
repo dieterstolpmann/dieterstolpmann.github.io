@@ -78,6 +78,7 @@
       apkhinweis: 'Die Warnung „unbekannte App“ ist normal, weil Nimbus nicht aus dem Play Store kommt. Updates installierst du genauso, deine Daten bleiben erhalten. Nur für Android, nicht für iPhone (dort die Web-App Cirrus nehmen).',
       plannerapk: 'Die Warnung „unbekannte App“ ist normal, weil CAVEplanner nicht aus dem Play Store kommt. Neue Versionen meldet die App selbst, deine Daten bleiben erhalten. Nur für Android, auf dem iPhone die Web-App nehmen.',
       fitapk: 'Die Warnung „unbekannte App“ ist normal, weil CAVEfit nicht aus dem Play Store kommt. Die App fängt leer an: Daten aus dem Browser vorher sichern und in der App laden. Übungen und Oberfläche aktualisieren sich von selbst. Nur für Android, auf dem iPhone die Web-App nehmen.',
+      castapk: 'Die Warnung „unbekannte App“ ist normal, weil CAVEcast nicht aus dem Play Store kommt. Die App fängt leer an: Daten aus der Web-App holst du über den Geräte-Abgleich, dort „Link für mein zweites Gerät kopieren“ und den Link auf der Startseite der Android-App einfügen. Neue Versionen installierst du genauso, deine Daten bleiben erhalten. Ab Android 8, auf dem iPhone die Web-App nehmen.',
       apkversion: 'Android-App: Version ',
       wetter: 'Wetter: Regen in den nächsten Stunden, 16-Tage-Vorhersage, Regenradar, Pollen und Luftqualität. Ohne Konto. Als Web-App heißt sie CAVEsky Cirrus, als Android-App mit Widgets für den Startbildschirm CAVEsky Nimbus.',
       planner: 'Für den Haushalt: Einkaufslisten, gemeinsame Ausgaben, Müllkalender, To-do und Notvorrat.',
@@ -101,6 +102,7 @@
       apkhinweis: 'The “unknown app” warning is normal because Nimbus does not come from the Play Store. Updates are installed the same way; your data is kept. Android only, not for iPhone (use the Cirrus web app).',
       plannerapk: 'The “unknown app” warning is normal because CAVEplanner does not come from the Play Store. The app tells you about new versions; your data is kept. Android only, on iPhone use the web app.',
       fitapk: 'The “unknown app” warning is normal because CAVEfit does not come from the Play Store. The app starts empty: save your browser data first and load it in the app. Exercises and screens update by themselves. Android only, on iPhone use the web app.',
+      castapk: 'The “unknown app” warning is normal because CAVEcast does not come from the Play Store. The app starts empty: to bring your data over from the web app, use device sync: tap “Copy link for my second device” there and paste the link on the start page of the Android app. New versions are installed the same way; your data is kept. Android 8 or later, on iPhone use the web app.',
       apkversion: 'Android app: version ',
       wetter: 'Weather: rain in the next hours, 16-day forecast, rain radar, pollen and air quality. No account. The web app is called CAVEsky Cirrus, the Android app with home screen widgets is called CAVEsky Nimbus.',
       planner: 'For your household: shopping lists, shared expenses, waste calendar, to-dos and emergency stock.',
@@ -115,7 +117,7 @@
   var APPS = [
     { name: 'CAVEsky', farbe: '#0e5694', symbol: 'wetter-app/icon-192.png', symbol2: 'nimbus-app/icon.png', text: 'wetter', pfad: 'wetter-app/', repo: 'wetter-app', apkRepo: 'nimbus-app', apkSeite: 'nimbus-app/', zusatzApk: 'apkhinweis' },
     { name: 'CAVEplanner', farbe: '#9d5a3d', symbol: 'caveplanner/icon-192.png', text: 'planner', pfad: 'caveplanner/', repo: 'caveplanner', einrichten: 'caveplanner/?einrichten=an', hinweis: 'plannerhinweis', zusatzApk: 'plannerapk' },
-    { name: 'CAVEcast', farbe: '#6d2fb0', symbol: 'cavecast/img/icon-192.png', text: 'cast', pfad: 'cavecast/', repo: 'cavecast' },
+    { name: 'CAVEcast', farbe: '#6d2fb0', symbol: 'cavecast/img/icon-192.png', text: 'cast', pfad: 'cavecast/', repo: 'cavecast', zusatzApk: 'castapk' },
     { name: 'CAVEpick', farbe: '#8a6200', symbol: 'cavepick/img/icon-192.png', text: 'pick', pfad: 'cavepick/', repo: 'cavepick' },
     { name: 'CAVEfit', farbe: '#5a693c', symbol: 'cavefit/img/icon-192.png', text: 'fit', pfad: 'cavefit/', repo: 'cavefit', zusatzApk: 'fitapk' }
   ];
